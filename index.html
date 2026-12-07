@@ -643,6 +643,73 @@ html.menu-open .mlink{opacity:1;translate:0 0}
 .social-row:hover .ic{transform:translate(3px,-3px)}
 
 /* ============================================================
+   PROJECT BUILDER
+============================================================ */
+.builder-intro{max-width:58ch;color:var(--dim);margin-top:-38px;margin-bottom:46px;line-height:1.8}
+.pb-builder{display:grid;grid-template-columns:.88fr 1.12fr;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.025),rgba(255,255,255,.008));overflow:hidden}
+.pb-services,.pb-workspace{padding:clamp(22px,3.2vw,42px)}
+.pb-services{border-right:1px solid var(--line)}
+.pb-block-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.pb-step-no{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--accent)}
+.pb-block-head h3{font-family:var(--font-display);font-size:1.2rem;font-weight:500;letter-spacing:.02em}
+.pb-helper{color:var(--faint);font-size:.88rem;line-height:1.7;margin-bottom:24px}
+.pb-service-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pb-service-option{
+  min-height:86px;display:flex;align-items:center;gap:12px;padding:15px;
+  text-align:left;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.012);
+  color:var(--dim);transition:border-color .3s,background .3s,color .3s,transform .3s var(--ease)
+}
+.pb-service-option .ic{font-size:18px;color:var(--faint);transition:color .3s}
+.pb-service-option:hover:not(:disabled){border-color:rgba(0,255,163,.38);background:rgba(0,255,163,.035);color:var(--text);transform:translateY(-2px)}
+.pb-service-option:hover:not(:disabled) .ic,.pb-service-option[aria-pressed="true"] .ic{color:var(--accent)}
+.pb-service-option[aria-pressed="true"]{border-color:rgba(0,255,163,.55);background:var(--accent-soft);color:var(--text)}
+.pb-service-name{font-family:var(--font-display);font-size:.98rem;line-height:1.25}
+.pb-service-option:disabled{cursor:not-allowed;opacity:.5}
+.pb-coming-soon{display:block;color:var(--faint);font-family:var(--font-mono);font-size:8px;letter-spacing:.15em;margin-top:6px}
+.pb-category-options{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.pb-category-option{
+  border:1px solid var(--line);border-radius:999px;padding:.78em 1.1em;
+  color:var(--dim);font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;
+  text-align:left;transition:color .3s,border-color .3s,background .3s
+}
+.pb-category-option:hover{border-color:rgba(0,255,163,.4);color:var(--text)}
+.pb-category-option[aria-pressed="true"]{border-color:rgba(0,255,163,.55);background:var(--accent-soft);color:var(--accent)}
+.pb-category-prompt{color:var(--faint);font-size:.88rem;line-height:1.7;margin-top:20px}
+.pb-details{border-top:1px solid var(--line);margin-top:30px;padding-top:26px}
+.pb-estimate{border:1px solid rgba(0,255,163,.22);border-radius:12px;padding:20px;background:rgba(0,255,163,.035)}
+.pb-estimate-label,.pb-budget-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.pb-estimate-price{display:block;font-family:var(--font-display);font-size:clamp(1.7rem,3vw,2.4rem);font-weight:600;line-height:1.1;color:var(--accent);margin:10px 0}
+.pb-estimate-note{font-size:.82rem;line-height:1.65;color:var(--faint)}
+.pb-budget{margin-top:25px}
+.pb-budget-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.pb-budget-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pb-budget .pb-helper{font-size:.78rem;margin-bottom:15px}
+.pb-field label{display:block;color:var(--faint);font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.pb-input-wrap{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.018);padding:0 13px;transition:border-color .25s}
+.pb-input-wrap:focus-within{border-color:rgba(0,255,163,.48)}
+.pb-input-currency{color:var(--accent);font-family:var(--font-mono);font-size:10px;letter-spacing:.08em}
+.pb-input-wrap input,.pb-currency-select{
+  width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);
+  font:500 13px var(--font-mono);padding:14px 0
+}
+.pb-input-wrap input::placeholder{color:var(--faint);opacity:.8}
+.pb-currency-select{width:auto;border:1px solid var(--line);border-radius:8px;padding:9px 30px 9px 12px;color:var(--text);cursor:pointer}
+.pb-currency-select option{background:var(--bg-2);color:var(--text)}
+.pb-budget-error{min-height:1.5em;margin-top:10px;color:#ff8a8a;font-size:.82rem}
+.pb-budget-error:empty{margin-top:0;min-height:0}
+.pb-summary{margin-top:26px;padding:20px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018)}
+.pb-summary-head{margin-bottom:14px}
+.pb-summary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 20px}
+.pb-summary-list div{min-width:0}
+.pb-summary-list dt{font-family:var(--font-mono);font-size:8px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase;margin-bottom:5px}
+.pb-summary-list dd{color:var(--text);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.pb-whatsapp-button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:16px 20px;border-radius:9px;background:var(--text);color:var(--bg);font-family:var(--font-mono);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:background .3s,color .3s,opacity .3s,transform .3s var(--ease)}
+.pb-whatsapp-button:not(:disabled):hover{background:var(--accent);transform:translateY(-2px)}
+.pb-whatsapp-button:disabled{opacity:.42;cursor:not-allowed}
+.pb-whatsapp-hint{margin-top:10px;color:var(--faint);font-size:.78rem;line-height:1.6;text-align:center}
+.project-builder [hidden]{display:none!important}
+
+/* ============================================================
    FOOTER
 ============================================================ */
 .footer{border-top:1px solid var(--line-soft);padding:32px 0;position:relative;z-index:2}
@@ -740,6 +807,8 @@ html.menu-open .mlink{opacity:1;translate:0 0}
   .skills-grid{grid-template-columns:1fr}
   .approach{grid-template-columns:1fr}
   .stage-frame{aspect-ratio:5/4}
+  .pb-builder{grid-template-columns:1fr}
+  .pb-services{border-right:0;border-bottom:1px solid var(--line)}
 }
 @media (max-width:640px){
   .hero-content{padding-top:56px}
@@ -751,6 +820,14 @@ html.menu-open .mlink{opacity:1;translate:0 0}
   .sec-note{display:none}
   .toasts{width:calc(100% - 32px)}
   .toast{white-space:normal;text-align:left}
+  .builder-intro{margin-top:-30px;margin-bottom:32px}
+  .pb-services,.pb-workspace{padding:22px}
+  .pb-service-options{grid-template-columns:1fr}
+  .pb-service-option{min-height:68px}
+  .pb-budget-fields{grid-template-columns:1fr}
+  .pb-budget-head{align-items:flex-start}
+  .pb-summary-list{grid-template-columns:1fr 1fr;gap:13px}
+  .pb-summary{padding:16px}
 }
 
 /* ============================================================
@@ -795,7 +872,8 @@ html.menu-open .mlink{opacity:1;translate:0 0}
       <a href="#about" class="nav-link"><span class="nl-idx">01</span>ABOUT</a>
       <a href="#projects" class="nav-link"><span class="nl-idx">02</span>PROJECTS</a>
       <a href="#skills" class="nav-link"><span class="nl-idx">03</span>SKILLS</a>
-      <a href="#contact" class="nav-link"><span class="nl-idx">04</span>CONTACT</a>
+      <a href="#project-builder" class="nav-link"><span class="nl-idx">04</span>PROJECT BUILDER</a>
+      <a href="#contact" class="nav-link"><span class="nl-idx">05</span>CONTACT</a>
     </nav>
     <div class="nav-right">
       <a href="#contact" class="nav-cta">LET'S TALK <i data-lucide="arrow-up-right" class="ic"></i></a>
@@ -1187,12 +1265,106 @@ html.menu-open .mlink{opacity:1;translate:0 0}
     </div>
   </section>
 
+  <!-- ================= PROJECT BUILDER ================= -->
+  <section class="section project-builder" id="project-builder">
+    <div class="container">
+      <header class="sec-head" data-reveal>
+        <div class="sec-meta">
+          <span class="sec-index">( 04 )</span><span class="sec-label">PROJECT BUILDER — SHAPE YOUR SCOPE</span>
+          <span class="sec-rule"></span><span class="sec-note">PLAN AN ESTIMATE</span>
+        </div>
+        <h2 class="sec-title">LET'S MAP OUT<br><em>YOUR PROJECT.</em></h2>
+      </header>
+      <p class="builder-intro">Choose the kind of work you have in mind, explore a project category and set a budget range that works for you.</p>
+
+      <div class="pb-builder" data-reveal>
+        <div class="pb-services">
+          <div class="pb-block-head"><span class="pb-step-no">01</span><h3>Choose a service</h3></div>
+          <p class="pb-helper">Select an available service to see matching project types.</p>
+          <div class="pb-service-options" role="group" aria-label="Choose a service">
+            <button class="pb-service-option" type="button" data-service="websites" aria-pressed="false">
+              <i data-lucide="globe-2" class="ic" aria-hidden="true"></i><span class="pb-service-name">Websites</span>
+            </button>
+            <button class="pb-service-option" type="button" data-service="mobile" aria-pressed="false">
+              <i data-lucide="smartphone" class="ic" aria-hidden="true"></i><span class="pb-service-name">Mobile Applications</span>
+            </button>
+            <button class="pb-service-option" type="button" data-service="ai" aria-pressed="false">
+              <i data-lucide="brain-circuit" class="ic" aria-hidden="true"></i><span class="pb-service-name">AI Platforms</span>
+            </button>
+            <button class="pb-service-option" type="button" disabled aria-describedby="builder-coming-soon">
+              <i data-lucide="wrench" class="ic" aria-hidden="true"></i>
+              <span class="pb-service-name">Maintenance<span class="pb-coming-soon" id="builder-coming-soon">COMING SOON</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="pb-workspace">
+          <div class="pb-block-head"><span class="pb-step-no">02</span><h3>Choose a project type</h3></div>
+          <p class="pb-helper">Your options will appear here when you select a service.</p>
+          <div class="pb-category-options" id="builderCategories" role="group" aria-label="Project categories" hidden></div>
+          <p class="pb-category-prompt" id="builderCategoryPrompt">Choose Websites, Mobile Applications or AI Platforms to get started.</p>
+
+          <div class="pb-details" id="builderDetails" hidden>
+            <div class="pb-estimate" aria-live="polite">
+              <span class="pb-estimate-label">Estimated starting price · <span id="builderSelectedCategory"></span></span>
+              <strong class="pb-estimate-price" id="builderEstimate"></strong>
+              <p class="pb-estimate-note">This is an indicative starting estimate, not a confirmed quotation. Final pricing depends on scope, features and project requirements.</p>
+            </div>
+            <div class="pb-budget">
+              <div class="pb-budget-head">
+                <span class="pb-budget-label">03 · Your budget range</span>
+                <select class="pb-currency-select" id="builderCurrency" aria-label="Budget currency">
+                  <option value="KES">KES</option>
+                  <option value="USD">USD</option>
+                </select>
+              </div>
+              <p class="pb-helper">Enter both budget amounts to continue. The minimum must be at least 80% of the estimate.</p>
+              <div class="pb-budget-fields">
+                <div class="pb-field">
+                  <label for="builderMinBudget">Minimum budget</label>
+                  <div class="pb-input-wrap">
+                    <span class="pb-input-currency" id="builderMinCurrency">KES</span>
+                    <input id="builderMinBudget" type="number" min="0" step="1" inputmode="numeric" placeholder="Select a project category" aria-describedby="builderMinError" required>
+                  </div>
+                  <p class="pb-budget-error" id="builderMinError" aria-live="polite"></p>
+                </div>
+                <div class="pb-field">
+                  <label for="builderMaxBudget">Maximum budget</label>
+                  <div class="pb-input-wrap">
+                    <span class="pb-input-currency" id="builderMaxCurrency">KES</span>
+                    <input id="builderMaxBudget" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter minimum budget first" aria-describedby="builderMaxError" required>
+                  </div>
+                  <p class="pb-budget-error" id="builderMaxError" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+            <div class="pb-summary" aria-live="polite">
+              <div class="pb-summary-head"><span class="pb-budget-label">04 · Project summary</span></div>
+              <dl class="pb-summary-list">
+                <div><dt>Service</dt><dd id="builderSummaryService">—</dd></div>
+                <div><dt>Project category</dt><dd id="builderSummaryCategory">—</dd></div>
+                <div><dt>Estimated starting price</dt><dd id="builderSummaryEstimate">—</dd></div>
+                <div><dt>Currency</dt><dd id="builderSummaryCurrency">KES</dd></div>
+                <div><dt>Budget range</dt><dd id="builderSummaryBudget">Not entered</dd></div>
+              </dl>
+            </div>
+          </div>
+          <button class="pb-whatsapp-button" id="builderWhatsapp" type="button" aria-describedby="builderWhatsappHint" disabled>
+            <i data-lucide="message-circle" class="ic" aria-hidden="true"></i>Continue to WhatsApp
+          </button>
+          <p class="pb-whatsapp-hint" id="builderWhatsappHint">Choose a service and category, then enter a valid budget range to continue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
   <!-- ================= CONTACT ================= -->
   <section class="section" id="contact">
     <div class="container">
       <header class="sec-head" data-reveal>
         <div class="sec-meta">
-          <span class="sec-index">( 04 )</span><span class="sec-label">CONTACT — TRANSMISSION OPEN</span>
+          <span class="sec-index">( 05 )</span><span class="sec-label">CONTACT — TRANSMISSION OPEN</span>
           <span class="sec-rule"></span><span class="sec-note">RESPONSE &lt; 24H</span>
         </div>
         <h2 class="sec-title">GOT A VISION?<br>LET'S <em>BUILD</em> IT.</h2>
@@ -1222,7 +1394,8 @@ html.menu-open .mlink{opacity:1;translate:0 0}
       </div>
     </div>
   </section>
-</main>
+
+  
 
 <!-- ================= FOOTER ================= -->
 <footer class="footer">
@@ -1865,6 +2038,204 @@ document.addEventListener('keydown', e => {
     else if (menuOpen) setMenu(false);
   }
 });
+
+/* ============================================================
+   PROJECT BUILDER
+============================================================ */
+const builder = $('#project-builder');
+if (builder){
+  const categories = {
+    websites:[
+      {name:'Landing Page', kes:15000, usd:115},
+      {name:'Portfolio Website', kes:20000, usd:154},
+      {name:'Business Website', kes:40000, usd:300},
+      {name:'Corporate Website', kes:52000, usd:400},
+      {name:'E-commerce Website', kes:60000, usd:462},
+      {name:'Advanced Website', kes:100000, usd:800}
+    ],
+    mobile:[
+      {name:'Android Application', kes:100000, usd:800},
+      {name:'iOS Application', kes:132000, usd:1000},
+      {name:'Cross-platform Application', kes:150000, usd:1150},
+      {name:'Advanced Mobile Application', kes:180000, usd:2200}
+    ],
+    ai:[
+      {name:'AI Chatbot', kes:52000, usd:400},
+      {name:'AI Integration', kes:80000, usd:615},
+      {name:'Business Process Automation', kes:100000, usd:800},
+      {name:'Custom AI Application', kes:120000, usd:923},
+      {name:'Advanced AI Platform', kes:150000, usd:1160}
+    ]
+  };
+  const categoryWrap = $('#builderCategories', builder);
+  const categoryPrompt = $('#builderCategoryPrompt', builder);
+  const details = $('#builderDetails', builder);
+  const estimate = $('#builderEstimate', builder);
+  const selectedCategory = $('#builderSelectedCategory', builder);
+  const currencySelect = $('#builderCurrency', builder);
+  const minBudget = $('#builderMinBudget', builder);
+  const maxBudget = $('#builderMaxBudget', builder);
+  const minError = $('#builderMinError', builder);
+  const maxError = $('#builderMaxError', builder);
+  const whatsappButton = $('#builderWhatsapp', builder);
+  const whatsappHint = $('#builderWhatsappHint', builder);
+  const serviceNames = {websites:'Websites', mobile:'Mobile Applications', ai:'AI Platforms'};
+  const summaryService = $('#builderSummaryService', builder);
+  const summaryCategory = $('#builderSummaryCategory', builder);
+  const summaryEstimate = $('#builderSummaryEstimate', builder);
+  const summaryCurrency = $('#builderSummaryCurrency', builder);
+  const summaryBudget = $('#builderSummaryBudget', builder);
+  let selectedService = '';
+  let selectedOption = null;
+
+  function showCategory(option){
+    selectedOption = option;
+    $$('.pb-category-option', categoryWrap).forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.category === option.name));
+    });
+    selectedCategory.textContent = option.name;
+    updateEstimate();
+    details.hidden = false;
+    updateBuilderState();
+  }
+
+  function formatCurrency(amount){
+    const currency = currencySelect.value;
+    return new Intl.NumberFormat(currency === 'KES' ? 'en-KE' : 'en-US', {
+      style:'currency', currency, maximumFractionDigits:0
+    }).format(amount);
+  }
+
+  function updateEstimate(){
+    if (!selectedOption) return;
+    const currency = currencySelect.value;
+    const amount = selectedOption[currency.toLowerCase()];
+    estimate.textContent = 'From ' + formatCurrency(amount);
+    $('#builderMinCurrency', builder).textContent = currency;
+    $('#builderMaxCurrency', builder).textContent = currency;
+    updateBuilderState();
+  }
+
+  function validateBudget(){
+    const minValue = minBudget.value === '' ? null : Number(minBudget.value);
+    const maxValue = maxBudget.value === '' ? null : Number(maxBudget.value);
+    let minMessage = '';
+    let maxMessage = '';
+
+    if (minBudget.validity.badInput || (minValue !== null && !Number.isFinite(minValue))){
+      minMessage = 'Enter a valid minimum budget.';
+    } else if (minValue === null){
+      minMessage = 'Enter a minimum budget to continue.';
+    } else if (minValue < 0){
+      minMessage = 'Minimum budget cannot be negative.';
+    } else if (selectedOption && minValue < Math.ceil(selectedOption[currencySelect.value.toLowerCase()] * .8)){
+      const minimumAllowed = Math.ceil(selectedOption[currencySelect.value.toLowerCase()] * .8);
+      minMessage = 'Minimum budget must be at least ' + formatCurrency(minimumAllowed) + ' (80% of the estimated starting price).';
+    }
+
+    if (maxBudget.validity.badInput || (maxValue !== null && !Number.isFinite(maxValue))){
+      maxMessage = 'Enter a valid maximum budget.';
+    } else if (maxValue === null){
+      maxMessage = 'Enter a maximum budget to continue.';
+    } else if (maxValue < 0){
+      maxMessage = 'Maximum budget cannot be negative.';
+    } else if (minValue === null){
+      maxMessage = 'Enter a minimum budget first.';
+    } else if (maxValue <= minValue){
+      maxMessage = 'Maximum budget must be greater than the minimum budget.';
+    }
+
+    minError.textContent = minMessage;
+    maxError.textContent = maxMessage;
+    minBudget.setAttribute('aria-invalid', String(Boolean(minMessage)));
+    maxBudget.setAttribute('aria-invalid', String(Boolean(maxMessage)));
+    return Boolean(selectedService && selectedOption && minValue !== null && maxValue !== null && !minMessage && !maxMessage);
+  }
+
+  function updateSummary(){
+    const currency = currencySelect.value;
+    summaryService.textContent = selectedService ? serviceNames[selectedService] : '—';
+    summaryCategory.textContent = selectedOption ? selectedOption.name : '—';
+    summaryCurrency.textContent = currency;
+    summaryEstimate.textContent = selectedOption
+      ? 'From ' + formatCurrency(selectedOption[currency.toLowerCase()])
+      : '—';
+    const minValue = minBudget.value === '' ? null : Number(minBudget.value);
+    const maxValue = maxBudget.value === '' ? null : Number(maxBudget.value);
+    summaryBudget.textContent = minValue === null && maxValue === null
+      ? 'Not entered'
+      : (minValue === null ? 'Not entered' : formatCurrency(minValue)) + ' – ' +
+        (maxValue === null ? 'Not entered' : formatCurrency(maxValue));
+  }
+
+  function updateBuilderState(){
+    updatePlaceholders();
+    updateSummary();
+    const valid = validateBudget();
+    whatsappButton.disabled = !valid;
+    whatsappHint.textContent = valid
+      ? 'Your project details are ready to send via WhatsApp.'
+      : 'Choose a service and category, then enter a valid budget range to continue.';
+    return valid;
+  }
+
+  function updatePlaceholders(){
+    if (selectedOption){
+      const minimumAllowed = Math.ceil(selectedOption[currencySelect.value.toLowerCase()] * .8);
+      minBudget.placeholder = 'At least ' + formatCurrency(minimumAllowed);
+    } else {
+      minBudget.placeholder = 'Select a project category';
+    }
+
+    const minValue = minBudget.value === '' ? null : Number(minBudget.value);
+    maxBudget.placeholder = minValue !== null && Number.isFinite(minValue)
+      ? 'Greater than ' + formatCurrency(minValue)
+      : 'Enter minimum budget first';
+  }
+
+  $$('.pb-service-option[data-service]', builder).forEach(button => {
+    button.addEventListener('click', () => {
+      selectedService = button.dataset.service;
+      selectedOption = null;
+      $$('.pb-service-option[data-service]', builder).forEach(serviceButton => {
+        serviceButton.setAttribute('aria-pressed', String(serviceButton === button));
+      });
+      categoryWrap.replaceChildren();
+      categories[button.dataset.service].forEach(option => {
+        const categoryButton = document.createElement('button');
+        categoryButton.type = 'button';
+        categoryButton.className = 'pb-category-option';
+        categoryButton.dataset.category = option.name;
+        categoryButton.setAttribute('aria-pressed', 'false');
+        categoryButton.textContent = option.name;
+        categoryButton.addEventListener('click', () => showCategory(option));
+        categoryWrap.appendChild(categoryButton);
+      });
+      categoryWrap.hidden = false;
+      categoryPrompt.hidden = true;
+      details.hidden = true;
+      updateBuilderState();
+    });
+  });
+
+  currencySelect.addEventListener('change', updateEstimate);
+  minBudget.addEventListener('input', updateBuilderState);
+  maxBudget.addEventListener('input', updateBuilderState);
+  whatsappButton.addEventListener('click', () => {
+    if (!updateBuilderState()) return;
+    const message = [
+      'Hi, I would like to discuss my project requirements and receive a quotation.',
+      'Service: ' + serviceNames[selectedService],
+      'Project category: ' + selectedOption.name,
+      'Currency: ' + currencySelect.value,
+      'Minimum budget: ' + formatCurrency(Number(minBudget.value)),
+      'Maximum budget: ' + formatCurrency(Number(maxBudget.value)),
+      'Estimated starting price: ' + estimate.textContent
+    ].join('\n');
+    const whatsappUrl = 'https://wa.me/254141823040?text=' + encodeURIComponent(message);
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  });
+}
 
 /* ============================================================
    PLACEHOLDER LINKS / COPY EMAIL / CLOCK / BACK TO TOP
